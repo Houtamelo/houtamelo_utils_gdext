@@ -58,7 +58,7 @@ impl ILabel for AutoTextResize {
             }
             "text" => {
                 if let Ok(value) = value.try_to::<GString>() {
-                    self.set_text(value);
+                    self.set_text_resized(value);
                 }
 
                 true
@@ -83,11 +83,12 @@ impl AutoTextResize {
     }
 
     #[func]
-    fn set_text(&mut self, text: GString) {
-        let mut base = self.base_mut();
-        base.set_text(&text);
-        base.set_clip_text(true);
-        drop(base);
+    fn set_text_resized(&mut self, text: GString) {
+        {
+            let mut base = self.base_mut();
+            base.set_text(&text);
+            base.set_clip_text(true);
+        }
 
         self.update_font_size();
     }
